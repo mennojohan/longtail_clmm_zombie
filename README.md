@@ -1,6 +1,7 @@
 Longtail CLMM Zombie
 
 Live Dashboard: https://longtailclmmzombie.streamlit.app
+
 Longtail CLMM Zombie combines CoinGecko API pool discovery and token pricing with direct binary on-chain decoding for Orca Whirlpools and Meteora DLMMs to expose out-of-range, dormant liquidity across 50 Solana pools.
 
 How CoinGecko API is used
@@ -23,25 +24,23 @@ The binary layout decoding for Orca Whirlpools is adapted from my earlier open-s
 • Built the interactive Streamlit dashboard comparing headline TVL against actual active liquidity (dashboard.py).
 
 Screenshots
-
+![Dashboard Overview](assets/dashboard_overview.png)
+![Pool Breakdown](assets/pool_breakdown.png)
 
 
 Quickstart
 
 1. Clone the repo and install dependencies:
-bash
-git clone https://github.com/mennojohan/longtail_clmm_zombie.git
+>git clone https://github.com/mennojohan/longtail_clmm_zombie.git
 cd longtail_clmm_zombie
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-Wees voorzichtig met code.
+
 2. Launch the dashboard immediately using the pre-scanned dataset included in data/ (no API keys required to explore the UI):
-bash
-streamlit run dashboard.py
-Wees voorzichtig met code.
+>streamlit run dashboard.py
+
 3. (Optional) Run a fresh on-chain scan yourself by copying .env.example to .env and adding your CoinGecko API key and Solana RPC URL:
-bash
-cp .env.example .env
+>cp .env.example .env
 python scan_zombies_v2.py --limit 10
-Wees voorzichtig met code.
+
 Market data powered by CoinGecko.
