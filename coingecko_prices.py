@@ -14,17 +14,20 @@ logger = logging.getLogger(__name__)
 COINGECKO_API_KEY = os.getenv("COINGECKO_API_KEY", "")
 COINGECKO_BASE_URL = os.getenv(
     "COINGECKO_BASE_URL",
-    "https://coingecko.com",
+    "https://pro-api.coingecko.com/api/v3/onchain",
 )
 MAX_BATCH_SIZE = 100
-
 
 def _get_headers() -> Dict[str, str]:
     headers = {"Accept": "application/json"}
     if COINGECKO_API_KEY:
-        headers["x-cg-pro-api-key"] = COINGECKO_API_KEY
+        header_name = (
+            "x-cg-pro-api-key"
+            if "pro-api" in COINGECKO_BASE_URL
+            else "x-cg-demo-api-key"
+        )
+        headers[header_name] = COINGECKO_API_KEY
     return headers
-
 
 async def fetch_prices_batch(
     token_mints: List[str],
@@ -90,7 +93,7 @@ def calculate_position_usd(
     price_a: float,
     price_b: float,
 ) -> float:
-    """Calculate total USD value of an Orca Whirlpool position."""
+    """Calculate total USD value of an LP position."""
     usd_a = (amount_a / (10 ** decimals_a)) * price_a
     usd_b = (amount_b / (10 ** decimals_b)) * price_b
     return usd_a + usd_b

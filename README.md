@@ -1,37 +1,47 @@
-# Longtail CLMM Zombie
+Longtail CLMM Zombie
 
-Exposing the TVL illusion in long-tail Solana liquidity pools.
-We combine CoinGecko Pro API pool discovery and batch token pricing with direct binary on-chain decoding for Orca Whirlpools (CLMM) and Meteora (DLMM) to uncover out-of-range LP positions that sit abandoned for 30 to 90+ days earning $0 yield.
+Live Dashboard: https://longtailclmmzombie.streamlit.app
+Longtail CLMM Zombie combines CoinGecko API pool discovery and token pricing with direct binary on-chain decoding for Orca Whirlpools and Meteora DLMMs to expose out-of-range, dormant liquidity across 50 Solana pools.
 
-Who Is This For?
-- **Liquidity Providers (LPs):** Detect forgotten out-of-range positions and calculate idle capital earning zero swap fees.
-- **Traders & DeFi Analysts:** Separate real, active pool depth from inflated headline TVL before entering thin long-tail markets.
+How CoinGecko API is used
 
-Key Findings (20 Pure Long-Tail Pools)
-Scanning 20 long-tail pools ($50K-$1M TVL, excluding major-only pairs) across Orca and Meteora uncovered 417 out-of-range positions, including **183 positions ($351,172)** untouched for 30+ days.  
-- Case Study (`MUSK/USDC` on Meteora):** Out of $104K in reported TVL, $88K (84.6%) sits in 4 abandoned 30d+ out-of-range positions (led by a single **$81.9K** position), leaving only ~$16K in active trading liquidity.
+We use the CoinGecko API in coingecko_prices.py and scan_zombies_v2.py to discover long-tail Solana pools ($50K–$1M TVL, excluding major-only pairs) and fetch batched USD prices (up to 100 mints per request) for the underlying tokens. This allows us to calculate the exact dollar value of idle, out-of-range positions.
+Market and pricing data is powered by CoinGecko.
 
-Quickstart (VS Code / Local Terminal or GitHub Codespaces)
+How Solana is used
 
-1. **Clone & install dependencies**
-   ```bash
-   git clone https://github.com
-   cd longtail_clmm_zombie
-   python3 -m venv venv && source venv/bin/activate
-   pip install -r requirements.txt
-   ```
+Instead of relying on third-party indexers or subgraphs, we pull raw account data directly from Solana RPC (getProgramAccounts, getMultipleAccounts, and getSignaturesForAddress via Helius).
+• decoder.py and meteora_decoder.py parse the raw binary account layouts for Orca Whirlpools (CLMM) and Meteora (DLMM) directly in Python.
+• clmm_math.py uses sqrt_price, active bin IDs, and tick/bin bounds to compute the exact token balances locked inside out-of-range positions.
 
-2. **Configure environment variables**
-   Create a `.env` file in the project root:
-   ```env
-   COINGECKO_API_KEY=your_coingecko_pro_key
-   RPC_URL=https://helius-rpc.com
-   ```
+What was built from 1 Dec onwards
 
-3. **Run the multi-DEX zombie scanner**
-   ```bash
-   python scan_zombies_v2.py --limit 10
-   ```
-   Results are saved to `data/zombies_v2_latest.json`.
+The binary layout decoding for Orca Whirlpools is adapted from my earlier open-source repository (solana-clmm-listener). Everything else in this repository was built from 1 December onwards:
+• Added CoinGecko on-chain pool discovery and batched token pricing (coingecko_prices.py), supporting both Pro and Demo API keys.
+• Built the binary decoder for Meteora DLMM pools and positions (meteora_decoder.py).
+• Created the multi-DEX scanner to verify on-chain inactivity and flag positions untouched for 30 to 90+ days (scan_zombies_v2.py).
+• Built the interactive Streamlit dashboard comparing headline TVL against actual active liquidity (dashboard.py).
 
-(Interactive Streamlit reality-check dashboard dropping in the next update.)
+Screenshots
+
+
+
+Quickstart
+
+1. Clone the repo and install dependencies:
+bash
+git clone https://github.com/mennojohan/longtail_clmm_zombie.git
+cd longtail_clmm_zombie
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+Wees voorzichtig met code.
+2. Launch the dashboard immediately using the pre-scanned dataset included in data/ (no API keys required to explore the UI):
+bash
+streamlit run dashboard.py
+Wees voorzichtig met code.
+3. (Optional) Run a fresh on-chain scan yourself by copying .env.example to .env and adding your CoinGecko API key and Solana RPC URL:
+bash
+cp .env.example .env
+python scan_zombies_v2.py --limit 10
+Wees voorzichtig met code.
+Market data powered by CoinGecko.

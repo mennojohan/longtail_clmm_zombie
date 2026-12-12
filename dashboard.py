@@ -289,7 +289,7 @@ def main() -> None:
             ]
         ],
         width="stretch",
-        height=360,
+        height=520,
         hide_index=True,
         column_config={
             "CoinGecko TVL": st.column_config.NumberColumn(format="$%,.0f"),
