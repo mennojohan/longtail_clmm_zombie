@@ -50,7 +50,7 @@ pip install -r requirements.txt
 
 Launch the dashboard immediately using the pre-scanned dataset included in data/ (no API keys required to explore the UI):
 ```bash
-streamlit run dashboard.py
+python3 -m streamlit run dashboard.py
 ```
 
 3. 
