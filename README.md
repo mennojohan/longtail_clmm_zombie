@@ -1,4 +1,5 @@
 # Longtail CLMM Zombie
+**Superteam Earn x CoinGecko Hackathon · Track: Long Tail: Analytics, Data & Media with Coingecko Data**
 
 [See it live →](https://longtailclmmzombie.streamlit.app)
 
